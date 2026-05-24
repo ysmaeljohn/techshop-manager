@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/c2673df819.js" crossorigin="anonymous"></script>
+    <title>TechShop</title>
+<head>
+<body>
+    <div class="container">
+        <h1>TechShop Manager</h1>
+
+        <!-- ADD LAPTOP -->
+        <div class="form-section">
+            <h3>Add New Laptop</h3>
+            <input type="text" class="add-input" id="brand" placeholder="Brand (e.g., Asus)">
+            <input type="text" class="add-input" id="model" placeholder="Model (e.g., ROG Strix)">
+            <input type="number" step="1000" class="add-input" id="price" placeholder="Price (PHP)">
+            <button type="button" onclick="addLaptop(event)" style="width: 140px; background-color: #c4c4c5; margin-left: 10px;">Add to Inventory</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h4 class="stat-title">Total Products</h4>
+                <p id="stat-products" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <h4 class="stat-title">Total Valuation</h4>
+                <p id="stat-price" class="stat-value">₱0</p>
+            </div>
+            <div class="stat-card">
+                <h4 class="stat-title">Items in Trash</h4>
+                <p id="stat-trash" class="stat-value">0</p>
+            </div>
+        </div>
+
+        <!-- STOREFRONT -->
+        <h2>Current Inventory</h2>
+        <div style="margin-bottom: 20px;">
+            <input class="search" type="text" id="search-input" placeholder="🔍 Search by brand or model..." oninput="searchLaptops()">
+        </div>
+        <div style="margin-bottom: 20px;">
+            <button onclick="switchView('trash')" id="btn-view-trash" style="background-color: #f3f4f6; color: rgb(10, 10, 10); width: 140px;">
+                <i class="fa-solid fa-trash"></i> View Trash Bin
+            </button>
+            <button onclick="switchView('active')" id="btn-view-active" style="background-color: #2563eb; color: white; display: none;">
+                <i class="fa-solid fa-arrow-left"></i> Back to Active Inventory
+            </button>
+        </div>
+        <div id="inventory-grid" class="laptop-grid"></div>
+    </div>
+    <div id="toast-container"></div>
+    <!-- BRIDGE TO FASTAPI BACKEND -->
+    <script src="index.js"></script>
+</body>
+</html>
